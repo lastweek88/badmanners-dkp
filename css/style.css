@@ -1,0 +1,237 @@
+:root{
+  --bg:#000; --panel:#080808; --panel2:#0d0d0d; --panel3:#141414;
+  --line:#242424; --line2:#444; --text:#ededed; --muted:#777;
+  --cyan:#f0f0f0; --green:#72d69a; --yellow:#d7ae54; --red:#d56b72;
+  --shadow:0 14px 36px rgba(0,0,0,.48);
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+ radial-gradient(circle at 20% 0%,rgba(255,255,255,.035),transparent 32%),
+ radial-gradient(circle at 100% 70%,rgba(255,255,255,.025),transparent 35%),
+ var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;border-right:1px solid var(--line);background:rgba(5,9,16,.9);padding:22px 14px;position:fixed;inset:0 auto 0 0;z-index:5}
+.brand{padding:8px 12px 24px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.brand b{display:block;font-size:20px;letter-spacing:.08em}
+.brand span{color:var(--cyan);font-size:11px;letter-spacing:.16em}
+.nav button{width:100%;background:transparent;border:1px solid transparent;color:#9fb3c1;text-align:left;padding:12px 14px;border-radius:5px;margin:3px 0;transition:.18s}
+.nav button:hover{background:#151515;color:#fff}
+.nav button.active{background:linear-gradient(90deg,#181818,#0c0c0c);border-color:var(--line2);color:#fff;box-shadow:inset 3px 0 0 #ffffff}
+.nav small{display:block;color:#587081;padding:18px 14px 7px;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.userbox{position:absolute;left:14px;right:14px;bottom:16px;border:1px solid var(--line);background:#0b131f;padding:12px;border-radius:5px}
+.avatar{width:34px;height:34px;border:1px solid #37627b;border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-weight:700}
+.userrow{display:flex;align-items:center;gap:10px}
+.userbox .name{font-weight:700;font-size:13px}.userbox .role{color:var(--muted);font-size:11px;margin-top:2px}
+.main{margin-left:240px;width:calc(100% - 240px)}
+.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:rgba(6,11,18,.72);backdrop-filter:blur(8px);position:sticky;top:0;z-index:4}
+.top-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.bm-logo{font-size:15px;font-weight:900;letter-spacing:.08em;color:#fff;text-transform:none;white-space:nowrap}
+.bm-mark{width:27px;height:27px;display:grid;place-items:center;border:1px solid #707070;background:#0b0b0b;color:#fff;font-size:9px;font-weight:900;letter-spacing:.02em}
+.bm-sep{color:#444;font-size:13px}.bm-clan{font-size:8px;color:#666;letter-spacing:.16em;border:1px solid #333;padding:3px 5px}
+.top-title{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.server{display:flex;align-items:center;gap:8px;font-size:12px;color:#a7bac6}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px rgba(82,214,138,.35)}
+.content{padding:30px;max-width:1450px;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:25px;margin:0 0 6px}.subtitle{color:var(--muted);font-size:12px;margin-bottom:24px}.page-kicker{font-size:9px;color:#555;letter-spacing:.2em;margin-bottom:7px}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,rgba(17,29,43,.94),rgba(9,17,27,.94));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:5px}
+.stat{padding:19px}.stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.stat .value{font-size:28px;font-weight:800;margin-top:8px}.positive{color:var(--green)}.cyan{color:var(--cyan)}.yellow{color:var(--yellow)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.section-head h2{font-size:15px;margin:0}.linkbtn{background:transparent;border:0;color:var(--cyan);font-size:12px}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th{color:#83a1b2;font-size:10px;text-transform:uppercase;letter-spacing:.1em;text-align:left;padding:13px 14px;background:#09121d;border-bottom:1px solid var(--line)}.table td{padding:14px;border-bottom:1px solid #1b3444;vertical-align:middle}.table tr:hover td{background:rgba(29,63,83,.16)}
+.event-name{font-weight:700}.event-type{font-size:11px;color:#7393a5;margin-top:4px}.sub{color:var(--muted);font-size:11px;margin-top:3px}
+.badge{display:inline-block;padding:5px 9px;border-radius:2px;font-size:11px;font-weight:700}.accepted{color:#7ef0ad;background:#123b29;border:1px solid #226d49}.pending{color:#ffd36a;background:#493613;border:1px solid #76571a}.cancelled{color:#ff9aa2;background:#421d23;border:1px solid #6d3038}
+.btn{border:1px solid #464646;background:#111;color:#ededed;padding:9px 13px;border-radius:3px;font-size:12px}.btn:hover{border-color:#bdbdbd;color:#fff}.btn.primary{background:#242424;border-color:#5a5a5a}.btn.danger{border-color:#71313a;color:#ffabb0}
+.actions{display:flex;gap:8px;align-items:center}
+.two{grid-template-columns:1.35fr .65fr}
+.rank{padding:0}.rank-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #1b3444}.rank-item:last-child{border-bottom:0}.rank-no{width:24px;color:#698798;font-weight:700}.player-avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#171717;border:1px solid #454545;color:#f2f2f2;font-size:11px;font-weight:800}.rank-name{flex:1;font-weight:700}.rank-class{font-size:10px;color:var(--muted);margin-top:3px}.rank-dkp{font-weight:800}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.input,.select{background:#09131f;border:1px solid var(--line);color:#dceaf1;padding:10px 11px;border-radius:3px;outline:none}.input:focus,.select:focus{border-color:var(--cyan)}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.item{font-weight:700}.rarity{font-size:10px;color:#8eb2c4;text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.price{font-weight:800;color:var(--yellow)}.empty{padding:35px;text-align:center;color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;place-items:center;z-index:20;padding:20px}.modal-bg.show{display:grid}
+.modal{width:min(720px,100%);background:#0b1420;border:1px solid var(--line2);box-shadow:0 30px 90px #000;padding:22px;border-radius:5px}.modal-head{display:flex;justify-content:space-between;gap:20px;align-items:start}.modal h2{margin:0;font-size:20px}.close{background:transparent;border:0;color:#7f9cac;font-size:24px}.close:hover{color:#fff}.modal-body{margin-top:18px}.participant{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1a3242}.participant:last-child{border-bottom:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;color:#7e99a8;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}.field.full{grid-column:1/-1}
+.toast{position:fixed;right:22px;bottom:22px;background:#181818;border:1px solid #555;padding:12px 16px;border-radius:4px;box-shadow:var(--shadow);display:none;z-index:30;font-size:13px}.toast.show{display:block}
+@media(max-width:900px){.sidebar{width:190px}.main{margin-left:190px;width:calc(100% - 190px)}.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}.app{display:block}.main{margin-left:0;width:100%}.userbox{position:static;margin-top:15px}.topbar{position:static}.stats{grid-template-columns:1fr}.content{padding:18px}.form-grid{grid-template-columns:1fr}}
+
+/* BadManners Strict Edition */
+body{font-family:Inter,Segoe UI,Arial,sans-serif;letter-spacing:.005em}
+.sidebar{width:218px;padding:18px 10px;background:#000;border-right:1px solid #202020}
+.main{margin-left:218px;width:calc(100% - 218px)}
+.brand{padding:7px 12px 20px;margin-bottom:14px}
+.brand b{font-size:18px;letter-spacing:.12em;text-transform:uppercase}
+.brand span{font-size:9px;letter-spacing:.18em;color:#666}
+.nav button{padding:10px 12px;border-radius:2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.nav button.active{background:#151515;border-color:#3d3d3d;box-shadow:inset 2px 0 0 #fff}
+.topbar{height:58px;padding:0 25px;background:#050505;border-bottom:1px solid #222}
+.bm-logo{font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.bm-mark{border-radius:2px;width:25px;height:25px;background:#fff;color:#000;border-color:#fff}
+.bm-sep{color:#444}
+.content{padding:26px;max-width:1380px}
+h1{font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+.subtitle{font-size:11px;letter-spacing:.02em}
+.card{border-radius:2px;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.stat{padding:16px}
+.stat .value{font-size:25px}
+.table{font-size:12px}
+.table th{font-size:9px;padding:11px 13px;letter-spacing:.15em}
+.table td{padding:12px 13px}
+.btn{border-radius:2px;text-transform:uppercase;font-size:10px;letter-spacing:.08em;padding:8px 11px}
+.input,.select{border-radius:2px;font-size:12px;padding:9px 10px;background:#070707}
+.badge{border-radius:1px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px}
+.section-head{margin:22px 0 10px}
+.section-head h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.event-name,.item{font-weight:650}
+.sub,.event-type{font-size:10px;color:#666}
+.rank-item{padding:11px 13px}
+.player-avatar{border-radius:2px;background:#111;border-color:#3a3a3a}
+.userbox{border-radius:2px;background:#080808;border-color:#292929}
+.avatar{border-radius:2px}
+.modal{border-radius:2px;background:#080808;border-color:#444}
+
+
+.auth-screen{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px}.auth-screen.hidden{display:none}.auth-box{width:min(420px,100%);border:1px solid #333;background:#080808;padding:28px}.auth-logo{font-size:24px;font-weight:800;letter-spacing:-.03em}.auth-logo span{font-size:10px;color:#777;letter-spacing:.18em;margin-left:8px}.auth-desc{color:#777;font-size:12px;margin:8px 0 22px}.auth-box label{display:block;font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.1em;margin:12px 0 6px}.auth-box input{width:100%;box-sizing:border-box}.auth-box .btn{width:100%;margin-top:18px}.auth-error{min-height:18px;color:#e06b73;font-size:11px;margin-top:10px}.logout-btn{margin-top:10px;width:100%;font-size:10px}.loading-note{color:#777;font-size:11px;padding:18px}
+
+/* v8.3 — live auction + roulette */
+.roulette-stage{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 0}
+.roulette-pointer{font-size:30px;line-height:1;margin-bottom:-20px;z-index:3;filter:drop-shadow(0 2px 2px #000)}
+.roulette-wheel{position:relative;width:360px;height:360px;border:2px solid #777;border-radius:50%;background:#111;box-shadow:0 0 0 8px #080808,0 0 0 9px #333;overflow:hidden;transition:none}
+.roulette-wheel.spinning{transition:transform 6s cubic-bezier(.12,.72,.08,1)}
+.roulette-divider{position:absolute;left:50%;top:50%;width:50%;height:1px;background:#454545;transform-origin:0 50%;z-index:1}
+.roulette-name{position:absolute;left:50%;top:50%;width:145px;height:24px;margin-top:-12px;transform-origin:0 50%;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;box-sizing:border-box;font-weight:900;font-size:13px;letter-spacing:.02em;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
+.roulette-name>span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.roulette-center{position:absolute;left:50%;top:50%;width:76px;height:76px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #777;background:#090909;display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:1px;z-index:4}
+.roulette-result{text-align:center;font-size:24px;font-weight:900;min-height:34px}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#49d17d;margin-right:7px;box-shadow:0 0 8px #49d17d}
+@media(max-width:600px){.roulette-wheel{width:290px;height:290px}.roulette-name{width:116px;font-size:11px;padding-right:9px}.roulette-center{width:66px;height:66px}}
+
+
+/* v8.4 — standalone DKP roulette */
+.game-wheel{position:relative;width:420px;height:420px;border:2px solid #777;border-radius:50%;box-shadow:0 0 0 8px #080808,0 0 0 9px #333;overflow:hidden;transform:rotate(0deg)}
+.game-wheel.spinning{transition:transform var(--spin-time,8s) cubic-bezier(.08,.72,.08,1)}
+.game-wheel-label{position:absolute;left:50%;top:50%;width:172px;height:24px;margin-top:-12px;transform-origin:0 50%;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;box-sizing:border-box;font-weight:900;font-size:13px;text-shadow:0 1px 3px #000;white-space:nowrap;z-index:2}
+.game-wheel-label span{display:block;max-width:115px;overflow:hidden;text-overflow:ellipsis}
+.game-wheel-center{position:absolute;left:50%;top:50%;width:82px;height:82px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #777;background:#090909;display:flex;align-items:center;justify-content:center;font-weight:900;z-index:4}
+.roulette-legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.roulette-chip{display:flex;align-items:center;gap:7px;border:1px solid #333;padding:6px 9px;font-size:12px}.roulette-color{width:10px;height:10px;border-radius:2px}
+@media(max-width:650px){.game-wheel{width:300px;height:300px}.game-wheel-label{width:122px;font-size:10px}.game-wheel-label span{max-width:78px}.game-wheel-center{width:66px;height:66px}}
+
+/* v8.5 — player loot profile */
+.player-loot-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.player-loot-cat{border:1px solid #333;background:#0a0a0a;min-height:66px;position:relative;overflow:hidden;padding:12px 13px}
+.player-loot-cat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cat)}
+.player-loot-cat .pl-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#888}
+.player-loot-cat .pl-count{font-size:24px;font-weight:900;margin-top:5px;color:var(--cat)}
+.player-loot-section{margin-top:14px;border:1px solid #2e2e2e;background:#070707}
+.player-loot-section-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #2e2e2e}
+.player-loot-section-title{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.player-loot-dot{width:10px;height:10px;background:var(--cat);display:inline-block}
+.player-loot-row{display:grid;grid-template-columns:minmax(180px,1fr) 115px 145px;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid #1d1d1d}
+.player-loot-row:first-child{border-top:0}
+.player-loot-name{font-weight:800;font-size:12px}
+.player-loot-meta{font-size:10px;color:#777;margin-top:3px}
+.player-loot-cost{text-align:right;font-weight:900}
+.player-loot-date{text-align:right;color:#777;font-size:10px}
+.player-loot-filters{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.player-loot-filters .btn.active{border-color:#777;background:#202020;color:#fff}
+@media(max-width:760px){
+ .player-loot-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .player-loot-row{grid-template-columns:1fr auto}
+ .player-loot-date{grid-column:1/-1;text-align:left}
+}
+
+
+/* v8.6.2a — Cash Shop modal layout */
+.cash-income-form{display:grid;gap:14px}.cash-income-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cash-field{display:flex;flex-direction:column;gap:7px;min-width:0}.cash-field.full{grid-column:1/-1}.cash-field label{margin:0;font-size:11px;letter-spacing:.08em;color:#8aa1af;text-transform:uppercase}.cash-field .input{width:100%;box-sizing:border-box;margin:0}.cash-field textarea.input{min-height:84px;resize:vertical}.cash-income-form .modal-actions{margin-top:2px}@media(max-width:650px){.cash-income-grid{grid-template-columns:1fr}.cash-field.full{grid-column:auto}}
+/* v8.5.1 — modal UX hotfix */
+.modal-bg{overflow:hidden}
+.modal{max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{flex:0 0 auto}
+.modal-body{overflow-y:auto;overflow-x:hidden;min-height:0;padding-right:5px}
+.player-loot-scroll{max-height:38vh;overflow-y:auto;overflow-x:hidden;border-top:1px solid transparent;padding-right:4px}
+@media(max-height:760px){
+ .modal{max-height:94vh}
+ .player-loot-scroll{max-height:32vh}
+}
+
+
+/* v8.6.1 — daily rewards */
+.daily-card{margin:18px 0 24px;padding:18px}.daily-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}.daily-day{border:1px solid #30343a;padding:10px 6px;text-align:center;min-height:64px}.daily-day b{display:block;font-size:12px;margin-bottom:6px}.daily-day.done{border-color:#245b40;background:#0b1711}.daily-day.current{border-color:#9a6b08;background:#171207}.daily-day.jackpot{border-color:#7d5c16}.daily-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.daily-wheel{position:relative;width:380px;height:380px;border:2px solid #777;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #080808,0 0 0 9px #333;transition:none}.daily-wheel.spinning{transition:transform var(--daily-spin,8s) cubic-bezier(.12,.72,.08,1)}.daily-wheel-label{position:absolute;left:50%;top:50%;width:160px;height:22px;margin-top:-11px;transform-origin:0 50%;display:flex;justify-content:flex-end;align-items:center;padding-right:10px;box-sizing:border-box;font-size:11px;font-weight:900;text-shadow:0 1px 3px #000;z-index:2}.daily-wheel-divider{position:absolute;left:50%;top:50%;width:50%;height:1px;background:rgba(255,255,255,.28);transform-origin:0 50%;z-index:1}.daily-pointer{font-size:30px;line-height:1;margin-bottom:-19px;z-index:5}.daily-center{position:absolute;left:50%;top:50%;width:78px;height:78px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #777;background:#090909;display:flex;align-items:center;justify-content:center;font-weight:900;z-index:4}.cash-pending{border:1px solid #9a6b08;padding:10px;margin-top:12px}.daily-result{text-align:center;font-size:23px;font-weight:900;min-height:34px;margin-top:14px}@media(max-width:700px){.daily-days{grid-template-columns:repeat(4,1fr)}.daily-wheel{width:290px;height:290px}.daily-wheel-label{width:120px;font-size:9px}}
+
+/* v8.6.2 — Guild Cash Shop Treasury */
+.treasury-card{margin:0 0 24px;padding:18px}.treasury-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:10px;margin:12px 0}.treasury-main,.treasury-stat{border:1px solid #30343a;background:#080808;padding:14px}.treasury-main .value{font-size:30px;font-weight:900;color:#f2c14e}.treasury-stat .value{font-size:20px;font-weight:900;margin-top:6px}.treasury-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.treasury-history{margin-top:12px;border:1px solid #292929}.treasury-row{display:grid;grid-template-columns:minmax(180px,1fr) 130px 150px;gap:12px;padding:10px 12px;border-top:1px solid #202020;align-items:center}.treasury-row:first-child{border-top:0}.treasury-amount{text-align:right;font-weight:900}.treasury-date{text-align:right;color:#777;font-size:10px}.treasury-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:300px;overflow:auto;border:1px solid #292929;padding:10px}.treasury-check{display:flex;align-items:center;gap:8px;border:1px solid #222;padding:8px}.treasury-preview{margin:12px 0;border:1px solid #333;padding:12px}.treasury-pending{margin-top:12px;border-top:1px solid #333;padding-top:12px}@media(max-width:800px){.treasury-top{grid-template-columns:repeat(2,1fr)}.treasury-row{grid-template-columns:1fr auto}.treasury-date{grid-column:1/-1;text-align:left}.treasury-checks{grid-template-columns:1fr}}
+
+/* v8.7 compact daily + emblem */
+.guild-emblem{width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-right:9px;image-rendering:auto;flex-shrink:0}
+.brand .guild-emblem{display:block;width:40px;height:40px;margin:0 0 8px}
+.top-emblem{width:30px;height:30px;margin-right:7px}
+.daily-card{width:min(100%,340px);margin:12px 0 18px;padding:12px 14px;box-sizing:border-box}
+.daily-card .section-head{margin-bottom:5px}.daily-card h2{font-size:13px!important}
+.daily-card .daily-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+.daily-card .daily-day{min-height:42px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:5px}
+.daily-card .daily-day b{font-size:11px;margin:0 0 4px}.daily-card .daily-day span{font-size:9px;white-space:nowrap}
+.daily-card .daily-day.done{background:#12251a;border-color:#388052}.daily-card .daily-day.current{border-color:#a0ff00;box-shadow:inset 0 0 0 1px #a0ff0040}
+.daily-card .daily-day.final-day{border-color:#736225}
+.daily-card .daily-actions{display:block}.daily-card .daily-actions>div{font-size:11px}.daily-card .daily-actions .sub{font-size:10px;margin-top:5px}
+.daily-card .daily-actions button{width:100%;margin-top:9px;padding:8px;font-size:10px}
+.daily-card .cash-pending{width:min(600px,calc(100vw - 40px));max-width:100%;box-sizing:border-box}
+@media(max-width:700px){.daily-card .daily-days{grid-template-columns:repeat(7,minmax(0,1fr))}.daily-card .daily-day{min-height:40px}.daily-card{width:min(100%,340px)}}
+
+/* v8.7.2 — sector sizes reflect the 95/5 server-side odds; no percentages shown */
+.daily-wheel-two{background:conic-gradient(from 0deg,#a0ff00 0deg 18deg,#512577 18deg 360deg)}
+.daily-wheel-two::after{content:none}
+.daily-wheel-two .daily-half-label{position:absolute;z-index:2;font-weight:900;text-shadow:0 2px 6px #000;line-height:1.2}
+.daily-wheel-two .daily-half-dkp{left:18%;top:57%;width:64%;height:auto;transform:none;text-align:center;font-size:23px}
+.daily-wheel-two .daily-half-cash{left:57%;top:6%;width:30%;height:auto;transform:none;text-align:center;font-size:10px;color:#0a1600;text-shadow:none}
+.daily-wheel-legend{text-align:center;margin-top:8px;color:#bdbdbd;font-size:12px}
+
+/* BadManners Loot Workspace */
+.loot-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.loot-summary>div{background:#0d131b;border:1px solid #26323e;padding:15px 17px;display:flex;flex-direction:column;gap:8px}.loot-summary small{font-size:10px;color:#93a5b4;letter-spacing:.11em}.loot-summary strong{font-size:25px;color:#f0f4f6}.loot-summary>div:nth-child(2) strong{color:#d7ae54}.loot-tabs{display:flex;gap:5px;border-bottom:1px solid #34404c;margin:20px 0}.loot-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:#a4b1bd;padding:13px 19px;font-size:12px;font-weight:700;letter-spacing:.04em}.loot-tabs button.active{border-bottom-color:#a0ff21;color:#f5f8fa;background:#141b20}.loot-tabs button:hover{color:#fff;background:#171b20}.loot-tabs span{background:#302817;color:#edc66a;padding:2px 6px;margin-left:4px}.loot-pane[hidden]{display:none!important}.loot-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0}.loot-head h2{margin:0 0 5px;font-size:15px;color:#e9f0f4}.loot-head p{margin:0;color:#8997a3;font-size:11px}.loot-filters{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.loot-filters .input{flex:1 1 260px}.loot-filters .select{flex:0 1 180px}.loot-table td{vertical-align:middle}.loot-item-name{font-size:12px;color:#f4f5f6;font-weight:700}.loot-item-meta{font-size:10px;color:#a0afbb;margin-top:5px;line-height:1.6}.loot-stock{font-size:12px;font-weight:700;color:#d8e4ed}.loot-stock-bar{height:4px;width:90px;max-width:100%;background:#28333a;margin-top:6px}.loot-stock-bar>i{display:block;height:100%;background:#a0ff21}.loot-pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 0;color:#a1aeb8;font-size:11px}.loot-pager .actions{align-items:center}.loot-pager button:disabled{opacity:.35;cursor:default}.loot-hidden{display:none}@media(max-width:700px){.loot-summary{gap:6px}.loot-summary>div{padding:9px}.loot-summary strong{font-size:20px}.loot-summary small{font-size:8px}.loot-tabs button{padding:11px 8px;font-size:10px}.loot-head{align-items:flex-start;flex-direction:column}.loot-filters .select{flex:1 1 140px}}
+
+/* v8.9.2 — daily planned activities popup */
+.modal-actions{display:flex;gap:8px;align-items:center;margin-top:18px}.today-plans-list{display:flex;flex-direction:column;gap:8px;max-height:min(55vh,520px);overflow:auto}
+.today-plan-row{display:flex;align-items:center;gap:14px;padding:14px;background:#0d1722;border:1px solid #263746;border-left:3px solid #a0ff21;border-radius:2px}
+.today-plan-time{min-width:58px;color:#a0ff21;font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+.today-plan-info{flex:1;min-width:0;color:#f3f6f8;font-size:14px}
+.today-plan-date{color:#7f96a5;font-size:10px;white-space:nowrap;text-transform:uppercase}
+@media(max-width:600px){.today-plan-row{gap:9px;padding:11px}.today-plan-time{min-width:48px;font-size:16px}.today-plan-info{font-size:12px}.today-plan-date{font-size:9px}}
+
+/* v8.10 — loot stock: toolbar, chips, cards */
+.loot-toolbar{display:flex;flex-direction:column;gap:10px;margin:15px 0}
+.loot-toolbar>.input{width:100%;padding:12px 14px;font-size:14px}
+.loot-toolbar-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.loot-toolbar-row .select{min-width:0;flex:0 1 auto}
+.loot-check{display:flex;align-items:center;gap:6px;font-size:12px;color:#c9d3da;padding:0 6px;cursor:pointer;user-select:none}
+.loot-check[hidden],#lootReset[hidden],#lootCards[hidden],#lootTableWrap[hidden]{display:none!important}
+.loot-view{margin-left:auto;display:flex;border:1px solid #333}
+.loot-view button{background:#0b0b0b;border:0;color:#9aa6af;padding:9px 12px;font-size:12px}
+.loot-view button.active{background:#1c1c1c;color:#fff;box-shadow:inset 0 -2px 0 #a0ff21}
+.loot-chips{display:flex;flex-wrap:wrap;gap:6px}
+.loot-chips:empty{display:none}
+.chip{background:#0d0d0d;border:1px solid #333;color:#c9d3da;padding:5px 10px;border-radius:999px;font-size:12px}
+.chip small{color:#777;margin-left:3px}
+.chip:hover{border-color:#777;color:#fff}
+.chip.active{background:#1b2a10;border-color:#a0ff21;color:#d9ffa6}
+.chip.active small{color:#a0ff21}
+.loot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.loot-grid .empty{grid-column:1/-1}
+.loot-card{background:#0a0d11;border:1px solid #232a31;border-left:3px solid var(--c,#777);padding:14px;display:flex;flex-direction:column;gap:10px;border-radius:3px}
+.loot-card:hover{border-color:#3a444d;border-left-color:var(--c,#777);background:#0d1116}
+.lc-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.lc-name{font-weight:800;font-size:14px;line-height:1.3;color:#f1f5f7;word-break:break-word}
+.lc-price{font-weight:900;font-size:18px;color:#f0f0f0;white-space:nowrap;text-align:right}
+.lc-price small{display:block;font-size:9px;letter-spacing:.12em;color:#777;font-weight:700}
+.lc-badges{display:flex;flex-wrap:wrap;gap:5px}
+.lb{font-size:10px;letter-spacing:.04em;color:#aab6bf;background:#141a20;border:1px solid #27313a;padding:3px 7px;border-radius:2px}
+.lb-slot{color:#fff;background:#1c242c;border-color:#3a4752}
+.lb-enh{color:#ffd36a;border-color:#76571a;background:#2a2210}
+.lb-race{color:#9fe3b9;border-color:#226d49;background:#0f2a1d}
+.lc-stock{font-size:11px;color:#8997a3;display:flex;flex-direction:column;gap:5px}
+.lc-stock b{color:#e9f0f4}
+.lc-bar{height:4px;background:#1b2128}.lc-bar i{display:block;height:100%;background:#a0ff21}
+.lc-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.lc-actions .btn{padding:8px 11px}
+.lc-actions .btn.primary{flex:1 1 100%}
+@media(max-width:700px){.loot-view{margin-left:0}.loot-grid{grid-template-columns:1fr}.loot-toolbar-row .select{flex:1 1 45%}}
